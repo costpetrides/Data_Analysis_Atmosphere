@@ -939,91 +939,7 @@ $F(8,299)=108.618$ και $p_F<0.001$,
 των κλασικών ελέγχων $F$ και $t$.
 
 \noindent
-Στο Σχήμα~\ref{fig:full_selection_diagnostics}
-απεικονίζονται τα κριτήρια επιλογής των μεταβλητών:
-η πολυσυγγραμμικότητα, η σύγκριση των απλών
-συσχετίσεων με τους τυποποιημένους συντελεστές
-και η στατιστική σημαντικότητα.
-
-\begin{figure}[H]
-\centering
-\begin{minipage}[t]{0.49\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-ytick={1,2,3,4,5,6,7,8},
-yticklabels={\en{Aerosols},\en{TSI},\en{MEI},\en{CFC-12},\en{CFC-11},\nt,\ch,\co},
-ymin=0.4,ymax=8.6,
-width=\linewidth,height=5.1cm,
-tick label style={font=\scriptsize},
-label style={font=\small},
-xmajorgrids=true,grid style={gray!20},
-axis lines=left,
-xmin=0,xmax=100,xtick={0,20,40,60,80,100},xlabel={$\mathrm{VIF}$}]
-\addplot+[xbar,bar width=7pt,bar shift=0pt,fill=blue!45,draw=none] coordinates {(27.996103,8) (19.129508,7) (61.037453,6) (31.829321,5) (93.498182,4) (1.225696,3) (1.140976,2) (1.354470,1)};
-\draw[dashed,thick] (axis cs:5,0.4) -- (axis cs:5,8.6);
-\end{axis}
-\end{tikzpicture}
-\par\small (α)
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-ytick={1,2,3,4,5,6,7,8},
-yticklabels={\en{Aerosols},\en{TSI},\en{MEI},\en{CFC-12},\en{CFC-11},\nt,\ch,\co},
-ymin=0.4,ymax=8.6,
-width=\linewidth,height=5.1cm,
-tick label style={font=\scriptsize},
-label style={font=\small},
-xmajorgrids=true,grid style={gray!20},
-axis lines=left,
-xmin=-1,xmax=1.5,xtick={-1,-0.5,0,0.5,1,1.5},
-xlabel={$r_{X_jY},\,\widehat{\beta}_j^*$},
-legend style={font=\scriptsize,at={(0.5,1.02)},anchor=south,legend columns=2},]
-\addplot+[xbar,bar width=4pt,bar shift=-2.5pt,fill=gray!65,draw=none] coordinates {(0.748505,8) (0.699697,7) (0.743242,6) (0.380111,5) (0.688944,4) (0.135292,3) (0.182186,2) (-0.392069,1)};
-\addlegendentry{$r_{X_jY}$}
-\addplot+[xbar,bar width=4pt,bar shift=2.5pt,fill=blue!55,draw=none] coordinates {(0.367745,8) (0.016383,7) (-0.493908,6) (-0.822178,5) (1.379392,4) (0.347337,3) (0.213901,2) (-0.256585,1)};
-\addlegendentry{$\widehat{\beta}_j^*$}
-\draw[gray] (axis cs:0,0.4) -- (axis cs:0,8.6);
-\end{axis}
-\end{tikzpicture}
-\par\small (β)
-\end{minipage}
-
-\par\medskip
-\begin{minipage}[t]{0.49\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-ytick={1,2,3,4,5,6,7,8},
-yticklabels={\en{Aerosols},\en{TSI},\en{MEI},\en{CFC-12},\en{CFC-11},\nt,\ch,\co},
-ymin=0.4,ymax=8.6,
-width=\linewidth,height=5.1cm,
-tick label style={font=\scriptsize},
-label style={font=\small},
-xmajorgrids=true,grid style={gray!20},
-axis lines=left,
-xmin=0,xmax=25,xtick={0,5,10,15,20,25},xlabel={$-\log_{10}(p_j)$}]
-\addplot+[xbar,bar width=7pt,bar shift=0pt,fill=blue!45,draw=none] coordinates {(1.740699,8) (0.046614,7) (1.501323,6) (5.968695,5) (5.752666,4) (22.183858,3) (10.358899,2) (12.231859,1)};
-\draw[dashed,thick] (axis cs:1.30103,0.4) -- (axis cs:1.30103,8.6);
-\end{axis}
-\end{tikzpicture}
-\par\small (γ)
-\end{minipage}
-\caption{Κριτήρια επιλογής μεταβλητών του πλήρους μοντέλου:
-(α) \en{VIF}, με όριο $5$,
-(β) συντελεστές \en{Pearson} και τυποποιημένοι
-συντελεστές παλινδρόμησης,
-(γ) $-\log_{10}(p_j)$, με όριο $-\log_{10}(0.05)$.
-Οι τιμές $p_j$ προέρχονται από τον κλασικό έλεγχο $t$.}
-\label{fig:full_selection_diagnostics}
-\end{figure}
-
-\noindent
 Από τον Πίνακα~\ref{tab:full_model_coefficients}
-και το Σχήμα~\ref{fig:full_selection_diagnostics}(α)
 διαπιστώνεται ότι τα πέντε αέρια του
 θερμοκηπίου παρουσιάζουν έντονη
 πολυσυγγραμμικότητα, με τιμές του
@@ -1064,7 +980,7 @@ $\widehat{\beta}_j^*=-0.822$, αντίστοιχα).
 \medskip
 
 \noindent
-Με βάση τους δύο πίνακες, το Σχήμα~\ref{fig:full_selection_diagnostics}
+Με βάση τα αποτελέσματα των δύο πινάκων
 και τη φυσική σημασία των μεταβλητών, αιτιολογείται
 η επιλογή ή ο αποκλεισμός καθεμίας. Η αξιολόγηση
 αφορά το πλήρες μοντέλο και δεν συνιστά διαδοχική
