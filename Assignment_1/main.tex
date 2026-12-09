@@ -989,6 +989,158 @@ $t$, επτά από τους οκτώ συντελεστές
 με την επανάληψη των διαγνωστικών ελέγχων
 και τη σύγκριση των δύο μοντέλων.
 
+\subsubsection{Προσαρμογή και αξιολόγηση μειωμένου μοντέλου}
+
+Το μειωμένο μοντέλο προσαρμόστηκε στο ίδιο δείγμα
+($N=308$) με τη μέθοδο \en{OLS}, χρησιμοποιώντας
+τις τέσσερις επιλεγμένες ανεξάρτητες μεταβλητές.
+Τα διαγνωστικά γραφήματα και τα αποτελέσματα
+παρουσιάζονται στο Σχήμα~\ref{fig:reduced_diagnostic_plots}
+και στους Πίνακες~\ref{tab:reduced_model_summary}
+και~\ref{tab:reduced_model_coefficients}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Reduced_Plot2.png}
+\\[2pt]
+\small (α)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Reduced_Plot.png}
+\\[2pt]
+\small (β)
+\end{minipage}
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Reduced_Plot1.png}
+\\[2pt]
+\small (γ)
+\end{minipage}
+
+\caption{Διαγνωστικά γραφήματα του μειωμένου
+μοντέλου: (α) διάγραμμα \en{ZRESID--ZPRED},
+(β) ιστόγραμμα τυποποιημένων καταλοίπων και
+(γ) διάγραμμα \en{Normal P--P Plot}.}
+\label{fig:reduced_diagnostic_plots}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Συνολικοί στατιστικοί δείκτες του μειωμένου μοντέλου.}
+\label{tab:reduced_model_summary}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Δείκτης & Τιμή & Δείκτης & Τιμή \\
+\midrule
+$N$ & 308 & $m$ & 4 \\
+$R$ & 0.848 & $R^2$ & 0.719 \\
+$R^2_{\mathrm{adj}}$ & 0.715 & $s_e$ ($^\circ\mathrm{C}$) & 0.09557 \\
+$\mathrm{SST}$ & 9.846 & $\mathrm{SSR}$ & 7.079 \\
+$\mathrm{SSE}$ & 2.768 & $DW$ & 0.911 \\
+$F(4,303)$ & 193.756 & $p_F$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Συντελεστές παλινδρόμησης και στατιστικά
+κριτήρια των μεταβλητών του μειωμένου μοντέλου.}
+\label{tab:reduced_model_coefficients}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Μεταβλητή & $r_{X_jY}$ & $\widehat{\beta}_j$ &
+$\mathrm{SE}(\widehat{\beta}_j)$ & $\widehat{\beta}_j^*$ &
+$t_j$ & $p_j$ & \en{Tolerance} & \en{VIF} \\
+\midrule
+Σταθερός όρος & -- & -138.257 & 18.849 & -- & -7.335 & $<0.001$ & -- & -- \\
+\co & 0.749 & 0.009857 & 0.000465 & 0.696 & 21.205 & $<0.001$ & 0.861 & 1.16 \\
+\en{MEI} & 0.135 & 0.068173 & 0.006256 & 0.357 & 10.897 & $<0.001$ & 0.864 & 1.16 \\
+\en{TSI} & 0.182 & 0.098783 & 0.013804 & 0.220 & 7.156 & $<0.001$ & 0.978 & 1.02 \\
+Αερολύματα & -0.392 & -1.721158 & 0.215196 & -0.279 & -7.998 & $<0.001$ & 0.761 & 1.31 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Στο Σχήμα~\ref{fig:reduced_diagnostic_plots}(α)
+δεν παρατηρείται εμφανής συστηματική καμπυλότητα
+ή χοανοειδής διασπορά, αν και υπάρχουν μεμονωμένα
+μεγάλα κατάλοιπα. Το ιστόγραμμα και το διάγραμμα
+\en{P--P} είναι συμβατά με κατά προσέγγιση
+κανονικότητα. Οι τιμές \en{VIF} όλων των
+μεταβλητών είναι μικρότερες του 5 και οι
+κλασικοί έλεγχοι $t$ δίνουν $p_j<0.001$.
+Ωστόσο, η τιμή $DW=0.911$ υποδεικνύει ότι
+η θετική αυτοσυσχέτιση παραμένει, οπότε
+οι έλεγχοι σημαντικότητας ερμηνεύονται
+με την επιφύλαξη της προηγούμενης υποενότητας.
+
+Η σύγκριση των δύο μοντέλων συνοψίζεται
+στον Πίνακα~\ref{tab:model_comparison}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Σύγκριση πλήρους και μειωμένου μοντέλου.}
+\label{tab:model_comparison}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Κριτήριο & Πλήρες & Μειωμένο \\
+\midrule
+Αριθμός μεταβλητών $m$ & 8 & 4 \\
+$R^2$ & 0.744 & 0.719 \\
+$R^2_{\mathrm{adj}}$ & 0.737 & 0.715 \\
+$s_e$ ($^\circ\mathrm{C}$) & 0.09182 & 0.09557 \\
+$\mathrm{SSE}$ & 2.521 & 2.768 \\
+Μέγιστος \en{VIF} & 93.50 & 1.31 \\
+Ελάχιστη \en{Tolerance} & 0.011 & 0.761 \\
+Συντελεστές κλίσης με $p_j<0.05$ & 7/8 & 4/4 \\
+$DW$ & 0.978 & 0.911 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Η μείωση του αριθμού των ανεξάρτητων μεταβλητών
+κατά $50\%$ συνοδεύεται από μείωση του
+$R^2_{\mathrm{adj}}$ κατά $0.022$ και
+αύξηση του $s_e$ κατά περίπου $4.1\%$.
+Αντίθετα, η έντονη πολυσυγγραμμικότητα
+του πλήρους μοντέλου περιορίζεται ουσιαστικά.
+Επιλέγεται επομένως το μειωμένο μοντέλο,
+λόγω της απλούστερης διατύπωσης και της
+ευκολότερης ερμηνείας των συντελεστών του,
+με σχετικά μικρή απώλεια προσαρμογής.
+Η αυτοσυσχέτιση παραμένει περιορισμός,
+ενώ η σύγκριση αφορά την προσαρμογή στο δείγμα
+και όχι την προβλεπτική ικανότητα εκτός δείγματος.
+
+Το τελικό εκτιμημένο μοντέλο είναι:
+
+\begin{equation}
+\begin{aligned}
+\widehat{Y}_t={}&-138.257489
++0.009857\,\mathrm{CO}_{2,t}\\
+&+0.068173\,\mathrm{MEI}_t
++0.098783\,\mathrm{TSI}_t\\
+&-1.721158\,\mathrm{Aerosols}_t.
+\end{aligned}
+\label{eq:fitted_reduced_model}
+\end{equation}
+
 \clearpage
 \appendix
 
