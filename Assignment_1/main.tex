@@ -1185,7 +1185,49 @@ x^*=2\frac{x-x_{\min}^{(\mathrm{tr})}}
 στο κρυφό επίπεδο και έναν νευρώνα εξόδου. Στο κρυφό
 επίπεδο χρησιμοποιείται η υπερβολική εφαπτομένη
 \en{(tansig)} και στην έξοδο η γραμμική συνάρτηση
-\en{(purelin)}. Η κανονικοποιημένη έξοδος δίνεται από:
+\en{(purelin)}. Στο Σχήμα~\ref{fig:ann_architecture}
+απεικονίζεται η τελική αρχιτεκτονική, η επιλογή της
+οποίας παρουσιάζεται στην ενότητα των αποτελεσμάτων.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ scale=0.75,
+ transform shape,
+ >=Stealth,
+ font=\small,
+ neuron/.style={circle,draw,minimum size=5.5mm,inner sep=0pt},
+ connection/.style={gray!55,thin}
+]
+\foreach \j in {1,...,8}{
+ \node[neuron] (I\j) at (0,{(4.5-\j)*0.63}) {};
+}
+\foreach \k in {1,...,11}{
+ \node[neuron] (H\k) at (3.3,{(6-\k)*0.45}) {};
+}
+\node[neuron,minimum size=7mm] (O) at (6.2,0) {};
+\foreach \j in {1,...,8}{
+ \foreach \k in {1,...,11}{
+  \draw[connection] (I\j) -- (H\k);
+ }
+}
+\foreach \k in {1,...,11}{\draw[connection] (H\k) -- (O);}
+\foreach \j/\varname in {1/{$\mathrm{CO}_2$},2/{$\mathrm{CH}_4$},3/{$\mathrm{N}_2\mathrm{O}$},4/{$\mathrm{CFC}{-}11$},5/{$\mathrm{CFC}{-}12$},6/{$\mathrm{MEI}$},7/{$\mathrm{TSI}$},8/{$\mathrm{Aerosols}$}}{
+ \node[left=2mm of I\j] {\varname};
+}
+\draw[->,thick] (O) -- ++(1.0,0) node[right] {$\widehat y_t^*$};
+\node[align=center] at (0,2.95) {Είσοδος\\$m=8$};
+\node[align=center] at (3.3,2.95) {Κρυφό επίπεδο\\$h=11$};
+\node[align=center] at (6.2,2.95) {Έξοδος\\$1$};
+\node at (3.3,-2.85) {$\tanh$};
+\node at (6.2,-2.85) {$f(z)=z$};
+\end{tikzpicture}
+\caption{Αρχιτεκτονική του τελικού δικτύου $8$--$11$--$1$.
+Οι όροι πόλωσης δεν απεικονίζονται.}
+\label{fig:ann_architecture}
+\end{figure}
+
+Η κανονικοποιημένη έξοδος δίνεται από:
 \begin{equation}
 \widehat y_t^{*}=b_0+\sum_{k=1}^{h}v_k
 \tanh\left(b_k+\sum_{j=1}^{8}w_{kj}x_{j,t}^{*}\right),
@@ -1274,43 +1316,7 @@ R^2&=1-\frac{\sum_t e_t^2}{\sum_t(Y_t-\overline Y)^2},
 τεκμηριώνει στατιστικά σημαντική υπεροχή έναντι
 μικρότερων αρχιτεκτονικών.
 
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[
- scale=0.75,
- transform shape,
- >=Stealth,
- font=\small,
- neuron/.style={circle,draw,minimum size=5.5mm,inner sep=0pt},
- connection/.style={gray!55,thin}
-]
-\foreach \j in {1,...,8}{
- \node[neuron] (I\j) at (0,{(4.5-\j)*0.63}) {};
-}
-\foreach \k in {1,...,11}{
- \node[neuron] (H\k) at (3.3,{(6-\k)*0.45}) {};
-}
-\node[neuron,minimum size=7mm] (O) at (6.2,0) {};
-\foreach \j in {1,...,8}{
- \foreach \k in {1,...,11}{
-  \draw[connection] (I\j) -- (H\k);
- }
-}
-\foreach \k in {1,...,11}{\draw[connection] (H\k) -- (O);}
-\foreach \j/\varname in {1/{$\mathrm{CO}_2$},2/{$\mathrm{CH}_4$},3/{$\mathrm{N}_2\mathrm{O}$},4/{$\mathrm{CFC}{-}11$},5/{$\mathrm{CFC}{-}12$},6/{$\mathrm{MEI}$},7/{$\mathrm{TSI}$},8/{$\mathrm{Aerosols}$}}{
- \node[left=2mm of I\j] {\varname};
-}
-\draw[->,thick] (O) -- ++(1.0,0) node[right] {$\widehat y_t^*$};
-\node[align=center] at (0,2.95) {Είσοδος\\$m=8$};
-\node[align=center] at (3.3,2.95) {Κρυφό επίπεδο\\$h=11$};
-\node[align=center] at (6.2,2.95) {Έξοδος\\$1$};
-\node at (3.3,-2.85) {$\tanh$};
-\node at (6.2,-2.85) {$f(z)=z$};
-\end{tikzpicture}
-\caption{Αρχιτεκτονική του τελικού δικτύου $8$--$11$--$1$.
-Οι όροι πόλωσης δεν απεικονίζονται.}
-\label{fig:ann_architecture}
-\end{figure}
+
 
 \subsubsection{Αξιολόγηση του τελικού δικτύου}
 
