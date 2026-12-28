@@ -6,3 +6,6 @@ To reproduce the figures locally:
     pip install numpy pandas matplotlib
     python analysis.py
 The two original CSVs are unchanged. All plots are vector PDFs.
+
+The Likovrisi FFT uses all 8616 original observations in row order, without gap filling.
+The calendar-indexed series with gaps is used only for the time-series plot.

@@ -25,7 +25,12 @@ assert idx.is_unique and idx.between(0,8759).all()
 raw = pd.Series(l.iloc[:,-1].to_numpy(), index=idx).reindex(range(8760))
 assert raw.isna().sum() == 144
 assert not a.O3.isna().any()
-x = raw.interpolate(method="linear").to_numpy()
+# Following the assignment instructions, apply the FFT to the 8616
+# available observations in chronological row order without gap filling.
+# The calendar-indexed series "raw" is only used for the time-series plot.
+x = l.iloc[:, -1].to_numpy(dtype=float)
+assert len(x) == 8616 and np.isfinite(x).all()
+assert idx.is_monotonic_increasing
 
 def spectrum(y):
     y = np.asarray(y, dtype=float)
@@ -56,9 +61,9 @@ def plot_spectrum(s, unit, filename, marks):
             p=s.loc[s.k.eq(k)].iloc[0]
             ax.scatter(p[col],p.R2,color="#b04b25",s=18,zorder=3)
             # Label positions staggered where periods are close.
-            offset = (-4,9) if name in ("335 d","365 d") else (5,8)
-            align = "right" if name in ("335 d","365 d") and col=="T" else "left"
-            if col=="omega" and name in ("335 d","365 d"):
+            offset = (-4,9) if name in ("335 d","359 d") else (5,8)
+            align = "right" if name in ("335 d","359 d") and col=="T" else "left"
+            if col=="omega" and name in ("335 d","359 d"):
                 offset=(5,8)
             if name == "8 h":
                 offset = (5,-11) if col == "omega" else (-5, 6)
@@ -73,7 +78,7 @@ def plot_spectrum(s, unit, filename, marks):
 
 sa, sl = spectrum(a.O3), spectrum(x)
 plot_spectrum(sa,"day","aliartos_spectrum.pdf",[(1,"335 d"),(2,"167.5 d"),(6,"55.8 d"),(18,"18.6 d")])
-plot_spectrum(sl,"h","likovrisi_spectrum.pdf",[(1,"365 d"),(365,"24 h"),(730,"12 h"),(1095,"8 h")])
+plot_spectrum(sl,"h","likovrisi_spectrum.pdf",[(1,"359 d"),(359,"24 h"),(718,"12 h"),(1077,"8 h")])
 
 fig,axes=plt.subplots(2,1,figsize=(7.1,3.8),layout="constrained")
 axes[0].plot(a.day,a.O3,color="#306b8a",lw=.8)
@@ -86,16 +91,13 @@ for ax in axes: ax.grid(alpha=.2)
 fig.savefig(FIG/"timeseries.pdf",bbox_inches="tight")
 plt.close(fig)
 
-# Independent gap sensitivity: replacing missing values by the observed mean
-# does not create a diurnal profile inside a missing day.
-s_alt=spectrum(raw.fillna(raw.mean()))
-for name,s in [("Aliartos",sa),("Likovrisi",sl),("Likovrisi mean fill",s_alt)]:
+for name,s in [("Aliartos",sa),("Likovrisi",sl)]:
     print(name)
-    print(s.nlargest(10,"R2").to_string(index=False,float_format=lambda x:f"{x:.6g}"))
+    print(s.nlargest(10,"R2").to_string(index=False,float_format=lambda x:f"{x:.8g}"))
     print("R2 sum",s.R2.sum())
 print("Missing days",sorted(set(range(1,366))-set(l.julian)))
 print("Missing percentage",raw.isna().mean()*100)
-print("Daily harmonics R2", sl.loc[sl.k.isin([365,730,1095]),"R2"].sum())
-print("Seasonal sideband R2",sl.loc[sl.k.isin([364,365,366]),"R2"].sum())
+print("Daily harmonics")
+print(sl.loc[sl.k.isin([359,718,1077])].to_string(index=False))
+print("Daily harmonics R2", sl.loc[sl.k.isin([359,718,1077]),"R2"].sum())
 print("Observed mean/std", a.O3.mean(),a.O3.std(),raw.mean(),raw.std())
-print("Filled mean/std",x.mean(),x.std(ddof=1))
