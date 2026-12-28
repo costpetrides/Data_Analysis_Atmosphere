@@ -1,5 +1,5 @@
 Assignment 2 – Exercise 1
-Overleaf: upload the ZIP as a new project, select main.tex and XeLaTeX
+Overleaf: upload the ZIP as a new project, select main.tex and pdfLaTeX
 (Menu > Compiler). The figures are already generated. No Python or shell
 escape is needed to compile on Overleaf.
 To reproduce the figures locally:
